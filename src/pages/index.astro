@@ -19,7 +19,9 @@ const recentNotes = (await getPublishedNotes()).slice(0, 3);
     </p>
     <p>
       Lately, I've been building <a href={site.featuredProject.href}>{site.featuredProject.name}</a>
-      , a device management and automation platform for macOS and Windows.
+      , a device management and automation platform for macOS and Windows. It helps lean IT teams
+      manage Mac and Windows fleets—handling self-healing fixes, software deployment, compliance,
+      and AI-assisted support, either as its own MDM or alongside an existing one.
     </p>
   </section>
 
@@ -41,21 +43,12 @@ const recentNotes = (await getPublishedNotes()).slice(0, 3);
     </p>
   </section>
 
-  {site.social.length > 0 && (
-    <section aria-labelledby="elsewhere-heading">
-      <h2 id="elsewhere-heading">Elsewhere</h2>
-      <p>
-        {site.social.map((link, i) => (
-          <>
-            {i > 0 && ' · '}
-            <a href={link.href} rel="me">
-              {link.label}
-            </a>
-          </>
-        ))}
-      </p>
-    </section>
-  )}
+  <section aria-labelledby="contact-heading">
+    <h2 id="contact-heading">Contact</h2>
+    <p>
+      Email me at <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.
+    </p>
+  </section>
 </BaseLayout>
 
 <style>

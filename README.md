@@ -54,7 +54,7 @@ src/
   content/notes/     published notes, one Markdown file each; the file name is the URL slug
   content/drafts/    private drafts (gitignored, dev server only)
   content.config.ts  notes and drafts collections (glob loader + shared schema)
-  data/site.ts       name, description, nav, social links, featured project, feed path, brand assets
+  data/site.ts       name, description, nav, social links, contact email, featured project, feed path, brand assets
   data/homelab.ts    homelab hardware, services, network overview, experiments
   layouts/           BaseLayout (metadata, skip link, header/footer), NoteLayout
   lib/               notes.ts (publishing rules), note-schema.ts, collection.ts (Astro wrapper),

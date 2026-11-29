@@ -43,6 +43,12 @@ export interface NetworkNode {
   children?: NetworkNode[];
 }
 
+export interface NetworkLink {
+  /** Which segment, e.g. "Internet → UDM Pro". */
+  link: string;
+  speed: string;
+}
+
 export interface Homelab {
   /** Set by hand (YYYY-MM-DD) when the inventory was last checked. Omit to hide. */
   lastReviewed?: string;
@@ -51,13 +57,15 @@ export interface Homelab {
   services: Service[];
   /** Conceptual overview, not a wiring map. */
   network: NetworkNode;
+  /** Link speeds per segment. Speeds only, never ports or addressing. */
+  networkLinks?: NetworkLink[];
   experiments: Experiment[];
 }
 
 export const homelab: Homelab = {
-  lastReviewed: '2026-11-27',
+  lastReviewed: '2026-11-29',
   intro:
-    'My homelab is where I experiment with infrastructure, self-hosted services, and automation. I use a mix of repurposed enterprise hardware and everyday computers for media, development, and testing.',
+    'My homelab is where I experiment with infrastructure, self-hosted services, and automation. A Dell PowerEdge T640 running Unraid handles storage and media, and a 2 Gbps symmetrical connection feeds a 2.5G/10G local network.',
 
   hardware: [
     {
@@ -69,6 +77,7 @@ export const homelab: Homelab = {
         '96 GB DDR4 ECC',
         '8 SATA HDDs, about 98 TB raw',
         'storage and self-hosted workloads',
+        '10G SFP+ network link',
       ],
       verified: true,
     },
@@ -87,18 +96,23 @@ export const homelab: Homelab = {
     {
       name: 'UniFi Dream Machine Pro',
       role: 'Network gateway',
+      details: ['2 Gbps symmetrical WAN'],
       verified: true,
     },
     {
       name: 'TP-Link Deco BE23 ×3',
       role: 'Wireless access',
-      details: ['Wi-Fi 7, dual-band', 'Access point mode, Ethernet backhaul'],
+      details: [
+        'Wi-Fi 7, dual-band',
+        'Access point mode, Ethernet backhaul',
+        '2.5 GbE wired uplink',
+      ],
       verified: true,
     },
     {
-      name: 'Unmanaged 2.5 GbE switch',
-      role: 'Wired networking',
-      details: ['Cat5e cabling'],
+      name: 'Unmanaged multi-gig switch',
+      role: 'Core switch',
+      details: ['4× 2.5 GbE, 2× 10G SFP+', 'Cat5e cabling'],
       verified: true,
     },
   ],
@@ -149,16 +163,16 @@ export const homelab: Homelab = {
   ],
 
   network: {
-    label: 'Internet',
+    label: 'Internet · 2 Gbps symmetrical',
     children: [
       {
-        label: 'UniFi gateway',
+        label: 'UniFi Dream Machine Pro',
         children: [
           {
-            label: 'Wired network / switching',
+            label: 'Core switch · 10G SFP+ uplink',
             children: [
-              { label: 'Unraid server' },
-              { label: 'Wireless access points' },
+              { label: 'Unraid server · 10G SFP+' },
+              { label: 'Deco BE23 ×3 · 2.5G each' },
               { label: 'Development and test devices' },
             ],
           },
@@ -166,6 +180,13 @@ export const homelab: Homelab = {
       },
     ],
   },
+
+  networkLinks: [
+    { link: 'Internet → UDM Pro', speed: '2 Gbps symmetrical' },
+    { link: 'UDM Pro → core switch', speed: '10G SFP+' },
+    { link: 'Core switch → Unraid server', speed: '10G SFP+' },
+    { link: 'Core switch → Deco BE23 ×3', speed: "2.5G each, the Deco's max port speed" },
+  ],
 
   experiments: [
     {

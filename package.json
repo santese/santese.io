@@ -12,7 +12,8 @@
     "lint": "vp check",
     "fix": "vp check --fix",
     "verify:build": "node scripts/check-build.mjs",
-    "deploy:dry-run": "wrangler deploy --dry-run"
+    "deploy:dry-run": "wrangler deploy --dry-run",
+    "prepare": "vp config --no-agent"
   },
   "dependencies": {
     "@astrojs/rss": "4.0.19",
