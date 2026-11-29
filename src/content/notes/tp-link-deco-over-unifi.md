@@ -1,45 +1,43 @@
 ---
 title: Why I chose TP-Link Deco over UniFi for my home Wi-Fi
-description: I kept my UniFi Dream Machine Pro and swapped the access points for a three-pack of TP-Link Deco BE23 units, because UniFi Wi-Fi 7 cost more than my home network needed.
+description: I kept my UniFi Dream Machine Pro and swapped the access points for a three-pack of TP-Link Deco BE23 units—because UniFi Wi-Fi 7 cost more than my home network actually needed.
 publishedAt: 2026-11-27
 tags: [homelab, networking, wifi]
 ---
 
-I've run UniFi at home for a while: a Dream Machine Pro at the center of the network and a couple of older UniFi AC Pro access points. When it was time to upgrade the wireless, staying with UniFi was the obvious move.
+I've run UniFi at home for a while: a Dream Machine Pro at the core and a couple of aging UniFi AC Pro access points handling wireless. When it was time to upgrade, staying in the UniFi ecosystem was the obvious move.
 
-I bought a three-pack of TP-Link Deco BE23 units instead. They're dual-band Wi-Fi 7 access points.
+Instead, I bought a three-pack of TP-Link Deco BE23 dual-band Wi-Fi 7 units.
 
 ## Why I didn't stick with UniFi
 
-Mostly cost. My home is spread over several levels and already has Cat5e running through it, and covering it with UniFi Wi-Fi 7 access points would have cost considerably more.
+Mostly cost. My house is spread across multiple levels with Cat5e already in the walls, and blanketing it with UniFi Wi-Fi 7 access points would have cost significantly more than I wanted to spend.
 
-I like UniFi, but I started to doubt the extra money bought me anything I'd use at home. I wanted good coverage and fast, reliable Wi-Fi throughout the house, and that doesn't take enterprise wireless gear.
+I still like UniFi, but I hit a point where I had to ask what the extra money was actually buying me. I wanted fast, reliable coverage across every floor—not enterprise wireless features I'd configure once and never touch again.
 
 ## Why the Deco BE23
 
-The BE23 covered what I needed:
+The BE23 hit the practical requirements without the ecosystem tax:
 
-- Wi-Fi 7 on 2.4 GHz and 5 GHz
-- Two 2.5 GbE ports per unit
-- Ethernet backhaul, so with Cat5e already in the walls the units don't depend on a wireless link to each other
-- Access point mode
-- No extra PoE equipment
-- A reasonable price for three units
+- **Wi-Fi 7** on 2.4 GHz and 5 GHz
+- **Two 2.5 GbE ports** per unit
+- **Wired Ethernet backhaul**, letting me use the existing Cat5e runs instead of relying on a wireless mesh link
+- **Access point mode**, so they stay out of the way of my router
+- **No PoE required**, which avoids buying a PoE switch or cluttering the rack with injectors since the UDM Pro doesn't have built-in PoE
+- **Sensible pricing** for a three-pack
 
-It has no 6 GHz band. At this price, and for the speeds I was after, I could live without it.
+The main omission is a 6 GHz band. At this price—and for the throughput I was actually chasing—I'm fine living without it.
 
 ## Keeping the Dream Machine Pro
 
-The Dream Machine Pro still handles routing, firewall rules, DHCP, and the rest of the core network, with the Deco units running in access point mode behind it.
+The Dream Machine Pro still runs the show for routing, firewall rules, DHCP, and the rest of the core network. The Deco units sit behind it in access point mode and just push packets.
 
-What I gave up is unified wireless management. I don't get the visibility or the fine-grained wireless settings I'd have with UniFi access points. For a home network, I'm fine with that.
+The real trade-off is giving up the single pane of glass. I lose unified wireless management, deep client telemetry, and fine-grained radio tuning inside the UniFi console. At work, that visibility matters. At home, I don't miss it.
 
 ## How it performs
 
-I'm getting around 1 Gbps download over Wi-Fi. Faster and more capable access points exist, but this is the speed I wanted, so it's hard to justify spending much more on wireless. I'd rather put that money into parts of the homelab where I'd notice the difference.
+I'm seeing around 1 Gbps down over Wi-Fi. Faster, more capable access points exist, but gigabit wireless is already where I wanted to be. Spending twice as much to chase synthetic benchmarks didn't make sense—I'd rather put that budget into parts of the homelab where I'll actually feel the upgrade.
 
 ## Final thoughts
 
-Working in IT, it's tempting to put enterprise gear in every part of the home network. I like having that level of control, but sometimes the cheaper, simpler option is enough.
-
-I still like UniFi and have no plans to replace the Dream Machine Pro. For the wireless upgrade, the Deco made more financial sense, and I don't mind running two vendors to get it.
+When you work in IT, it's easy to over-engineer your home network out of habit. I like having full control, and I have no plans to pull the Dream Machine Pro out of the rack. But for Wi-Fi, the simpler, cheaper option was enough—and I'm happy running two vendors to get it.

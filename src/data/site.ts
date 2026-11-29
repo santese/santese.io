@@ -34,6 +34,8 @@ export const site = {
     { label: 'Notes', href: '/notes/' },
     { label: 'Homelab', href: '/homelab/' },
   ] as NavItem[],
+  // Public contact alias. Never the Cloudflare account email.
+  contactEmail: 'hello@santese.io',
   feed: '/rss.xml',
   social: [
     { label: 'GitHub', href: 'https://github.com/santese' },

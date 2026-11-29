@@ -18,7 +18,7 @@ const lastReviewed = homelab.lastReviewed
 
 <BaseLayout
   title="Homelab"
-  description="The hardware, services and experiments in my homelab: repurposed enterprise gear and everyday computers for media, development and testing."
+  description="The hardware, services, network and experiments in my homelab: Unraid storage and media on a 2.5G/10G network."
 >
   <h1>Homelab</h1>
   <p class="lede">{homelab.intro}</p>
@@ -83,6 +83,19 @@ const lastReviewed = homelab.lastReviewed
       <NetworkDiagram root={homelab.network} />
       <figcaption class="muted">A conceptual overview, not a wiring map.</figcaption>
     </figure>
+    {homelab.networkLinks && homelab.networkLinks.length > 0 && (
+      <>
+        <h3>Link speeds</h3>
+        <ul class="plain">
+          {homelab.networkLinks.map((item) => (
+            <li>
+              {item.link}
+              <span class="muted"> · {item.speed}</span>
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
   </section>
 
   {experiments.length > 0 && (
