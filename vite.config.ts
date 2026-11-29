@@ -1,4 +1,4 @@
-// Vite+ configuration for formatting (Oxfmt) and linting (Oxlint) only.
+// Vite+ configuration for formatting (Oxfmt), linting (Oxlint) and pre-commit staged checks.
 // Astro does not read this file: it builds its own Vite config from astro.config.mjs.
 import { defineConfig } from 'vite-plus';
 
@@ -11,5 +11,8 @@ export default defineConfig({
   },
   lint: {
     ignorePatterns: ['dist/**', '.astro/**'],
+  },
+  staged: {
+    '*': 'vp check --fix',
   },
 });

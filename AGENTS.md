@@ -31,6 +31,8 @@ pnpm astro dev --background
 
 Manage it with `astro dev stop`, `astro dev status`, and `astro dev logs`.
 
+A Vite+ pre-commit hook (`.vite-hooks/pre-commit`, installed by `pnpm install` via `prepare`) runs `vp staged`, which applies `vp check --fix` to staged files and re-stages the result. Unfixable lint errors block the commit. Don't bypass it with `--no-verify` or `VP_GIT_HOOKS=0` unless the owner asks.
+
 ## Documentation
 
 Full documentation: https://docs.astro.build. Check it for the installed Astro version before using version-sensitive APIs.
